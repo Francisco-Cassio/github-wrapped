@@ -11,7 +11,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 | Etapa | Recurso(s) do Next.js 16 | Branch | Status |
 | --- | --- | --- | --- |
 | 0 | Setup inicial (Next.js 16, Cache Components, `next/image`, `schema.sql`) | `main` | Concluída |
-| 1 | Busca de Dados + Sistema de Cache (`'use cache'`, `cacheLife`, `cacheTag`) | `feat/data-and-cache` | Pendente |
+| 1 | Busca de Dados + Sistema de Cache (`'use cache'`, `cacheLife`, `cacheTag`) | `feat/data-and-cache` | Concluída |
 | 2 | Sistema de Layouts + Sistema de Roteamento (route group, dinâmicas, modal interceptado) | `feat/layouts-and-routing` | Pendente |
 | 3 | Sistema de Navegação + Player Persistente + 5 Telas em Server Components | `feat/stories-player` | Pendente |
 | 4 | Server Actions (`gerarWrapped`, `atualizarWrapped`, `reagir`, `updateTag`) | `feat/actions-and-reactions` | Pendente |
@@ -28,7 +28,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 
 ### Etapa 1 — Busca de Dados (Recurso 7) e Sistema de Cache (Recurso 8)
 - **Escopo:** `lib/types.ts`, `lib/metrics.ts`, `lib/github.ts` e `lib/supabase.ts` executando exclusivamente no servidor (`server-only`), com paginação de repositórios/eventos e `'use cache'`, `cacheLife` e `cacheTag` (`wrapped-<usuario>`, `ranking`, `github-<usuario>`).
-- **Aprendizado:** *(em andamento)*
+- **Aprendizado:** A diretiva `'use cache'` exige que nenhuma função cacheada acesse `cookies()` ou `headers()`; por isso o cliente do Supabase foi instanciado com `@supabase/supabase-js` usando a chave secreta sem sessão de cookies. Marcar os módulos com `import 'server-only'` garante em tempo de compilação que `GITHUB_TOKEN` e `SUPABASE_SECRET_KEY` nunca vazem para o bundle do navegador.
 
 ### Etapa 2 — Sistema de Layouts (Recurso 2) e Sistema de Roteamento (Recurso 1)
 - **Escopo:** layout raiz com `metadata` e `next/font` (`Unbounded`, `Space Grotesk`, `JetBrains Mono`), `generateMetadata` dinâmico em `/[usuario]`, route group `(site)`, rotas estáticas (`/`, `/ranking`), dinâmicas (`/[usuario]`, `/[usuario]/[tela]`), capa do usuário e rota interceptada `@modal/(.)compartilhar` com fallback em `/[usuario]/compartilhar`.
