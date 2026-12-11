@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #111113;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(168, 166, 255, 0.14), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(245, 164, 151, 0.12), transparent 38%),
+      radial-gradient(circle at 50% 96%, rgba(212, 250, 120, 0.1), transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+/* Textura granulada fosca característica da Retrospectiva 2026 */
+.wrapped-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.38'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Auras térmicas / prismáticas (ciano -> azul -> coral -> verde) */
+.thermal-aura-lime {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(225, 255, 255, 0.95) 0%,
+    rgba(105, 240, 255, 0.9) 20%,
+    rgba(91, 134, 255, 0.85) 38%,
+    rgba(255, 114, 76, 0.85) 56%,
+    rgba(65, 214, 108, 0.72) 72%,
+    transparent 86%
+  );
+  filter: blur(22px);
+}
+
+.thermal-aura-coral {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(88, 245, 154, 0.92) 0%,
+    rgba(66, 224, 255, 0.85) 26%,
+    rgba(255, 126, 71, 0.88) 50%,
+    rgba(255, 92, 120, 0.7) 68%,
+    transparent 85%
+  );
+  filter: blur(24px);
+}
+
+.thermal-aura-rainbow {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 118, 72, 0.85) 0%,
+    rgba(212, 250, 120, 0.85) 28%,
+    rgba(64, 232, 210, 0.9) 55%,
+    rgba(84, 138, 255, 0.92) 78%,
+    rgba(168, 120, 255, 0.85) 100%
+  );
+  filter: blur(22px);
+}
+
+/* Pacote holográfico estilo "Pacote de Cards · Retrospectiva 2026" */
+.holo-foil-pack {
+  background:
+    radial-gradient(circle at 20% 22%, rgba(255, 210, 245, 0.92), transparent 44%),
+    radial-gradient(circle at 82% 28%, rgba(164, 246, 255, 0.92), transparent 46%),
+    radial-gradient(circle at 30% 78%, rgba(188, 255, 224, 0.9), transparent 48%),
+    radial-gradient(circle at 76% 80%, rgba(212, 196, 255, 0.92), transparent 46%),
+    linear-gradient(135deg, #f7fbff 0%, #dbefff 35%, #f8e4ff 68%, #e4fff6 100%);
+  box-shadow:
+    inset 0 14px 12px -10px rgba(0, 0, 0, 0.28),
+    inset 0 -14px 12px -10px rgba(0, 0, 0, 0.28),
+    0 25px 60px -15px rgba(130, 115, 255, 0.45);
+}
+
+.holo-crimp {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.72) 0px,
+    rgba(255, 255, 255, 0.72) 2px,
+    rgba(120, 135, 165, 0.28) 2px,
+    rgba(120, 135, 165, 0.28) 4px
+  );
+}
+
+/* Card colecionável N.º 1 com borda perolada e gradiente índigo-lavanda */
+.holo-collectible-card {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 238, 178, 0.92), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(182, 245, 255, 0.85), transparent 40%),
+    radial-gradient(circle at 88% 88%, rgba(178, 234, 198, 0.72), transparent 42%),
+    linear-gradient(165deg, #d7d8ff 0%, #6d73ea 34%, #4f46ba 68%, #5e5cd6 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    0 24px 55px -12px rgba(79, 70, 186, 0.55);
+}
+
+/* Feixes prismáticos diagonais (como nas telas de anos/ritmo) */
+.prism-streak {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(104, 244, 255, 0.85) 28%,
+    rgba(145, 128, 255, 0.78) 60%,
+    rgba(255, 118, 92, 0.65) 85%,
+    transparent 100%
+  );
+  filter: blur(4px);
+}
+
+@keyframes wrapped-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-story-enter {
+  animation: wrapped-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-eq-1 {
+  animation: eq-bounce 0.85s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.animate-eq-2 {
+  animation: eq-bounce 0.65s ease-in-out 0.15s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-3 {
+  animation: eq-bounce 0.95s ease-in-out 0.3s infinite;
+  transform-origin: bottom;
+}
+
+.animate-sparkle {
+  animation: sparkle-pulse 2.6s ease-in-out infinite;
+}
+
+/* Animação de rasgar o pacote holográfico ("Rrrac!") e revelar o card N.º 1 */
+@keyframes holo-shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+@keyframes pack-tear-top {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(14px, -6px) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(115%, -56px) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pack-body-drop {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(8px) scale(0.98);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes tear-light-burst {
+  0% {
+    transform: scaleX(0.15) scaleY(0.4);
+    opacity: 0;
+  }
+  35% {
+    transform: scaleX(1.15) scaleY(1.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1.5) scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes card-emerge {
+  0% {
+    transform: translateY(65px) scale(0.84) rotate(-2deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(-10px) scale(1.03) rotate(0.8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-holo-shimmer {
+  animation: holo-shimmer-sweep 3.2s ease-in-out infinite;
+}
+
+.animate-pack-tear-top {
+  animation: pack-tear-top 0.65s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.animate-pack-body-drop {
+  animation: pack-body-drop 0.72s cubic-bezier(0.32, 0.72, 0, 1) 0.14s forwards;
+}
+
+.animate-tear-burst {
+  animation: tear-light-burst 0.68s ease-out forwards;
+}
+
+.animate-card-emerge {
+  animation: card-emerge 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animações de suspense cinematográfico antes das revelações */
+@keyframes suspense-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes suspense-radar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reveal-boom {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+    filter: blur(10px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes stagger-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes suspense-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-suspense-ring {
+  animation: suspense-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-suspense-ring-delayed {
+  animation: suspense-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s infinite;
+}
+
+.animate-suspense-radar {
+  animation: suspense-radar 2.4s linear infinite;
+}
+
+.animate-suspense-radar-fast {
+  animation: suspense-radar 0.75s linear infinite;
+}
+
+.animate-reveal-boom {
+  animation: reveal-boom 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stagger-in {
+  opacity: 0;
+  animation: stagger-slide-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-suspense-breathe {
+  animation: suspense-breathe 2.2s ease-in-out infinite;
+}
