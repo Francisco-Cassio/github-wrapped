@@ -12,7 +12,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 | --- | --- | --- | --- |
 | 0 | Setup inicial (Next.js 16, Cache Components, `next/image`, `schema.sql`) | `main` | Concluída |
 | 1 | Busca de Dados + Sistema de Cache (`'use cache'`, `cacheLife`, `cacheTag`) | `feat/data-and-cache` | Concluída |
-| 2 | Sistema de Layouts + Sistema de Roteamento (route group, dinâmicas, modal interceptado) | `feat/layouts-and-routing` | Pendente |
+| 2 | Sistema de Layouts + Sistema de Roteamento (route group, dinâmicas, modal interceptado) | `feat/layouts-and-routing` | Concluída |
 | 3 | Sistema de Navegação + Player Persistente + 5 Telas em Server Components | `feat/stories-player` | Pendente |
 | 4 | Server Actions (`gerarWrapped`, `atualizarWrapped`, `reagir`, `updateTag`) | `feat/actions-and-reactions` | Pendente |
 | 5 | Loading e Streaming (`loading.tsx`, `<Suspense>`) + Tratamento de Erros (`not-found.tsx`, `error.tsx`) | `feat/streaming-and-errors` | Pendente |
@@ -32,7 +32,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 
 ### Etapa 2 — Sistema de Layouts (Recurso 2) e Sistema de Roteamento (Recurso 1)
 - **Escopo:** layout raiz com `metadata` e `next/font` (`Unbounded`, `Space Grotesk`, `JetBrains Mono`), `generateMetadata` dinâmico em `/[usuario]`, route group `(site)`, rotas estáticas (`/`, `/ranking`), dinâmicas (`/[usuario]`, `/[usuario]/[tela]`), capa do usuário e rota interceptada `@modal/(.)compartilhar` com fallback em `/[usuario]/compartilhar`.
-- **Aprendizado:** *(em andamento)*
+- **Aprendizado:** O route group `(site)` permite compartilhar cabeçalho e rodapé sem afetar a URL pública. Já a combinação de Parallel Route (`@modal`) com Intercepting Route (`(.)compartilhar`) abre o card como modal durante a navegação interna e renderiza a página completa quando o link é acessado diretamente, enquanto `generateMetadata` personaliza o título e OpenGraph do link público de cada usuário.
 
 ### Etapa 3 — Sistema de Navegação (Recurso 3) e Server Components (Recurso 6)
 - **Escopo:** layout persistente em `app/(site)/[usuario]/(player)/layout.tsx` (barra de progresso contínua que não remonta entre telas), `StoryPlayer` (`'use client'`) com animações de suspense/abertura do pacote holográfico, avanço automático e setas do teclado via `useRouter`, `<Link>` entre telas, e as 5 telas puras em Server Components (`WrappedSlides.tsx`).
