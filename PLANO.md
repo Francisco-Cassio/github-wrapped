@@ -13,7 +13,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 | 0 | Setup inicial (Next.js 16, Cache Components, `next/image`, `schema.sql`) | `main` | Concluída |
 | 1 | Busca de Dados + Sistema de Cache (`'use cache'`, `cacheLife`, `cacheTag`) | `feat/data-and-cache` | Concluída |
 | 2 | Sistema de Layouts + Sistema de Roteamento (route group, dinâmicas, modal interceptado) | `feat/layouts-and-routing` | Concluída |
-| 3 | Sistema de Navegação + Player Persistente + 5 Telas em Server Components | `feat/stories-player` | Pendente |
+| 3 | Sistema de Navegação + Player Persistente + 5 Telas em Server Components | `feat/stories-player` | Concluída |
 | 4 | Server Actions (`gerarWrapped`, `atualizarWrapped`, `reagir`, `updateTag`) | `feat/actions-and-reactions` | Pendente |
 | 5 | Loading e Streaming (`loading.tsx`, `<Suspense>`) + Tratamento de Erros (`not-found.tsx`, `error.tsx`) | `feat/streaming-and-errors` | Pendente |
 | 6 | API Routes (`GET /api/wrapped/[usuario]`, `POST /api/wrapped/[usuario]/view`) + Documentação | `feat/api-routes-and-docs` | Pendente |
@@ -36,7 +36,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 
 ### Etapa 3 — Sistema de Navegação (Recurso 3) e Server Components (Recurso 6)
 - **Escopo:** layout persistente em `app/(site)/[usuario]/(player)/layout.tsx` (barra de progresso contínua que não remonta entre telas), `StoryPlayer` (`'use client'`) com animações de suspense/abertura do pacote holográfico, avanço automático e setas do teclado via `useRouter`, `<Link>` entre telas, e as 5 telas puras em Server Components (`WrappedSlides.tsx`).
-- **Aprendizado:** *(em andamento)*
+- **Aprendizado:** Colocar o layout do player no route group `(player)` logo acima do segmento dinâmico `[tela]` impede que o Next.js remonte a barra de progresso ao trocar de tela. Além disso, passar as 5 telas como `{children}` para o `StoryPlayer` permite criar animações interativas de suspense e abertura do pacote no cliente mantendo 100% da renderização de dados das telas em Server Components puros.
 
 ### Etapa 4 — Server Actions (Recurso 9)
 - **Escopo:** `lib/actions.ts` com `gerarWrapped`, `atualizarWrapped` e `reagir`, validação de entrada no servidor, uso de `updateTag` após persistir no Supabase e integração com `useActionState` e estado pendente em `GenerateForm.tsx` e `ReactionBar.tsx`.
