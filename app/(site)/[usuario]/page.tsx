@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Disc3, Eye, Flame, Share2, Sparkles, Star } from "lucide-react";
+import { RefreshWrappedButton } from "@/components/GenerateForm";
 import { getWrappedByUsername } from "@/lib/supabase";
 import { isValidGitHubUsername, normalizeUsername, WRAPPED_YEAR } from "@/lib/types";
 import { resolveWrappedRecord } from "@/lib/wrapped";
@@ -69,7 +70,7 @@ async function CoverContent({
             <span>Retrospectiva {data.year}</span>
           </div>
 
-          <span className="font-mono text-xs text-zinc-400">@{data.username}</span>
+          <RefreshWrappedButton username={data.username} compact />
         </div>
 
         {/* Composição central sobreposta estilo Print 1 */}
