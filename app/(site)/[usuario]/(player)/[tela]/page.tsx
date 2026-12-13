@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { ReactionBar } from "@/components/ReactionBar";
+import { RefreshWrappedButton } from "@/components/GenerateForm";
 import {
   HighlightRepoSlide,
   LanguagesSlide,
@@ -34,7 +36,14 @@ async function SlideContent({
       return <RhythmSlide record={record} />;
     case "resumo":
       return (
-        <SummarySlide record={record} />
+        <SummarySlide
+          record={record}
+          reactionsSlot={
+            <ReactionBar
+              wrappedId={record.id}
+              username={record.username}
+              counts={record.reactions}
+            />
           }
           refreshSlot={<RefreshWrappedButton username={record.username} compact />}
         />

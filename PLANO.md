@@ -14,7 +14,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 | 1 | Busca de Dados + Sistema de Cache (`'use cache'`, `cacheLife`, `cacheTag`) | `feat/data-and-cache` | Concluída |
 | 2 | Sistema de Layouts + Sistema de Roteamento (route group, dinâmicas, modal interceptado) | `feat/layouts-and-routing` | Concluída |
 | 3 | Sistema de Navegação + Player Persistente + 5 Telas em Server Components | `feat/stories-player` | Concluída |
-| 4 | Server Actions (`gerarWrapped`, `atualizarWrapped`, `reagir`, `updateTag`) | `feat/actions-and-reactions` | Pendente |
+| 4 | Server Actions (`gerarWrapped`, `atualizarWrapped`, `reagir`, `updateTag`) | `feat/actions-and-reactions` | Concluída |
 | 5 | Loading e Streaming (`loading.tsx`, `<Suspense>`) + Tratamento de Erros (`not-found.tsx`, `error.tsx`) | `feat/streaming-and-errors` | Pendente |
 | 6 | API Routes (`GET /api/wrapped/[usuario]`, `POST /api/wrapped/[usuario]/view`) + Documentação | `feat/api-routes-and-docs` | Pendente |
 
@@ -40,7 +40,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 
 ### Etapa 4 — Server Actions (Recurso 9)
 - **Escopo:** `lib/actions.ts` com `gerarWrapped`, `atualizarWrapped` e `reagir`, validação de entrada no servidor, uso de `updateTag` após persistir no Supabase e integração com `useActionState` e estado pendente em `GenerateForm.tsx` e `ReactionBar.tsx`.
-- **Aprendizado:** *(em andamento)*
+- **Aprendizado:** Combinar Server Actions com `useActionState` do React 19 entrega estado `isPending` e mensagens de validação sem precisar criar endpoints REST manuais para formulários. Chamar `updateTag('wrapped-' + username)` e `updateTag('ranking')` garante consistência imediata (*read-your-own-writes*), e o `redirect()` em `gerarWrapped` deve ficar fora do `try/catch` para não interceptar a exceção interna de redirecionamento do Next.js.
 
 ### Etapa 5 — Loading e Streaming (Recurso 4) e Tratamento de Erros (Recurso 5)
 - **Escopo:** `loading.tsx` nas telas da retrospectiva, dois `<Suspense>` independentes na Home e dois no Ranking, `notFound()` com `not-found.tsx` dedicado para usuário inexistente e `error.tsx` com botão "Tentar de novo" para falhas ou estouro de rate limit (403/429) da API do GitHub.
