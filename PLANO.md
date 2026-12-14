@@ -15,7 +15,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 | 2 | Sistema de Layouts + Sistema de Roteamento (route group, dinâmicas, modal interceptado) | `feat/layouts-and-routing` | Concluída |
 | 3 | Sistema de Navegação + Player Persistente + 5 Telas em Server Components | `feat/stories-player` | Concluída |
 | 4 | Server Actions (`gerarWrapped`, `atualizarWrapped`, `reagir`, `updateTag`) | `feat/actions-and-reactions` | Concluída |
-| 5 | Loading e Streaming (`loading.tsx`, `<Suspense>`) + Tratamento de Erros (`not-found.tsx`, `error.tsx`) | `feat/streaming-and-errors` | Pendente |
+| 5 | Loading e Streaming (`loading.tsx`, `<Suspense>`) + Tratamento de Erros (`not-found.tsx`, `error.tsx`) | `feat/streaming-and-errors` | Concluída |
 | 6 | API Routes (`GET /api/wrapped/[usuario]`, `POST /api/wrapped/[usuario]/view`) + Documentação | `feat/api-routes-and-docs` | Pendente |
 
 ---
@@ -44,7 +44,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 
 ### Etapa 5 — Loading e Streaming (Recurso 4) e Tratamento de Erros (Recurso 5)
 - **Escopo:** `loading.tsx` nas telas da retrospectiva, dois `<Suspense>` independentes na Home e dois no Ranking, `notFound()` com `not-found.tsx` dedicado para usuário inexistente e `error.tsx` com botão "Tentar de novo" para falhas ou estouro de rate limit (403/429) da API do GitHub.
-- **Aprendizado:** *(em andamento)*
+- **Aprendizado:** Com `cacheComponents: true` (PPR ativo), envolver leituras dinâmicas e `params` em `<Suspense>` permite entregar o shell HTML estático imediatamente enquanto cada seção faz streaming independente. Separar respostas 404 (`notFound()` → `not-found.tsx`) de falhas/rate limit 403/429 (`error.tsx` com `reset()`) torna o tratamento de erros previsível.
 
 ### Etapa 6 — API Routes (Recurso 10) e Documentação Final
 - **Escopo:** `GET /api/wrapped/[usuario]` retornando o JSON salvo (ou 404), `POST /api/wrapped/[usuario]/view` incrementando visualizações via RPC `increment_views` no Supabase, disparo único de visualização por sessão no player e `README.md` completo com mapa requisito → arquivo(s).
