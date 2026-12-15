@@ -44,3 +44,10 @@ security definer
 as $$
   update wrapped set views = views + 1 where id = w;
 $$;
+
+-- Permissões explícitas para os papéis do Supabase (PostgREST / sb_secret)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on table public.wrapped, public.reactions to anon, authenticated;
+grant all on table public.wrapped, public.reactions to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant execute on function public.increment_views(uuid) to service_role;

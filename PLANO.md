@@ -16,7 +16,7 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 | 3 | Sistema de Navegação + Player Persistente + 5 Telas em Server Components | `feat/stories-player` | Concluída |
 | 4 | Server Actions (`gerarWrapped`, `atualizarWrapped`, `reagir`, `updateTag`) | `feat/actions-and-reactions` | Concluída |
 | 5 | Loading e Streaming (`loading.tsx`, `<Suspense>`) + Tratamento de Erros (`not-found.tsx`, `error.tsx`) | `feat/streaming-and-errors` | Concluída |
-| 6 | API Routes (`GET /api/wrapped/[usuario]`, `POST /api/wrapped/[usuario]/view`) + Documentação | `feat/api-routes-and-docs` | Pendente |
+| 6 | API Routes (`GET /api/wrapped/[usuario]`, `POST /api/wrapped/[usuario]/view`) + Documentação | `feat/api-routes-and-docs` | Concluída |
 
 ---
 
@@ -48,5 +48,4 @@ Cada etapa foi estruturada em uma branch própria, validada e integrada na `main
 
 ### Etapa 6 — API Routes (Recurso 10) e Documentação Final
 - **Escopo:** `GET /api/wrapped/[usuario]` retornando o JSON salvo (ou 404), `POST /api/wrapped/[usuario]/view` incrementando visualizações via RPC `increment_views` no Supabase, disparo único de visualização por sessão no player e `README.md` completo com mapa requisito → arquivo(s).
-- **Aprendizado:** *(em andamento)*
-
+- **Aprendizado:** No Next.js 16, `updateTag` é exclusivo de Server Actions, enquanto em Route Handlers (`POST /api/wrapped/[usuario]/view`) a invalidação de cache deve usar `revalidateTag(tag, 'max')`. Validar com `npm run build` confirmou a geração correta das rotas estáticas (`○`), parcialmente pré-renderizadas (`◐`) e dinâmicas (`ƒ`).
